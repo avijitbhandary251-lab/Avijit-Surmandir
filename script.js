@@ -7,7 +7,7 @@ const WHATSAPP_NUMBER = "919123616933";
 const FACEBOOK_PAGE_URL = "https://facebook.com";
 const INSTAGRAM_PAGE_URL = "https://instagram.com";
 
-// পেজের সব WhatsApp ও সোশ্যাল বাটনে সঠিক লিংক অটোমেটিক বসিয়ে দেওয়া
+// পেজের সব WhatsApp ও সোশ্যাল বাটনে সঠিক লিংক বসানো
 document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"]').forEach(btn => {
     btn.href = `https://whatsapp.com{WHATSAPP_NUMBER}&text=${encodeURIComponent("নমস্কার Avijit Surmandir! আমি আপনাদের বাদ্যযন্ত্র সম্পর্কে জানতে চাই।")}`;
 });
@@ -138,6 +138,7 @@ function filterProducts(category, btnElement) {
     }
 }
 
+// কাস্টম অর্ডার ফর্ম সরাসরি আপনার WhatsApp নম্বরে পাঠানোর ফাংশন
 function sendCustomOrder(event) {
     event.preventDefault();
     const name = document.getElementById("custName").value;
@@ -148,7 +149,7 @@ function sendCustomOrder(event) {
 
     const text = `নমস্কার Avijit Surmandir! আমি একটি কাস্টম বাদ্যযন্ত্র অর্ডার করতে চাই:\n\n• নাম: ${name}\n• ফোন: ${phone}\n• শহর/রাজ্য: ${city}\n• বাদ্যযন্ত্র: ${instrument}\n• বিবরণ: ${details}`;
     const url = `https://whatsapp.com{WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank");
+    window.location.href = url;
 }
 
 const musicSymbols = ["♪", "♫", "♬", "♩", "𝄞"];
